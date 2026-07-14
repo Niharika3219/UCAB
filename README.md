@@ -131,6 +131,12 @@ ucab/
 | GET | `/api/admin/dashboard` | Admin stats + recent bookings |
 | GET | `/api/admin/{users,drivers,bookings,payments}` | Admin management lists |
 
+## Live Demo
+
+- 🌐 **Application:** https://ucab-ip94.onrender.com
+- ☁️ **Hosting:** Render
+- 🗄️ **Database:** MongoDB Atlas
+
 ## 📝 Notes
 
 - The "map" is a stylised animated SVG/CSS placeholder (per the brief) rather than a real tile map,
