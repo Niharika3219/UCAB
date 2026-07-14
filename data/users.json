@@ -1,0 +1,11 @@
+[
+  {
+    "_id": "e49d7f400c310ce3dfe5fac8",
+    "createdAt": "2026-07-12T15:51:51.802Z",
+    "name": "Hansika",
+    "email": "hansika.allamsetty@gmail.com",
+    "phone": "9632587410",
+    "password": "$2a$10$bQAsevwkLQXuIerunjp9de5.FqXUg60FQJr2omi53akmhmtIbzXvC",
+    "role": "rider"
+  }
+]

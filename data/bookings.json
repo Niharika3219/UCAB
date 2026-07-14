@@ -1,0 +1,106 @@
+[
+  {
+    "_id": "ded58b1b46571fd456510995",
+    "createdAt": "2026-07-12T15:52:35.314Z",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "pickup": {
+      "address": "benz circle,vijayawada"
+    },
+    "destination": {
+      "address": "pvp mall,vijayawada"
+    },
+    "cabType": "mini",
+    "distanceKm": 7.1,
+    "durationMin": 13,
+    "fare": {
+      "baseFare": 45,
+      "distanceCharge": 91.1,
+      "taxes": 6.8,
+      "platformFee": 12,
+      "discount": 0,
+      "total": 154.9
+    },
+    "status": "completed",
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "updatedAt": "2026-07-12T15:52:56.286Z"
+  },
+  {
+    "_id": "49ef2acfbce7a59f97b40956",
+    "createdAt": "2026-07-12T15:54:56.840Z",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "pickup": {
+      "address": "benz circle,vijayawada"
+    },
+    "destination": {
+      "address": "pvp mall,vijayawada"
+    },
+    "cabType": "mini",
+    "distanceKm": 12.8,
+    "durationMin": 23,
+    "fare": {
+      "baseFare": 45,
+      "distanceCharge": 163.8,
+      "taxes": 10.44,
+      "platformFee": 12,
+      "discount": 0,
+      "total": 231.24
+    },
+    "status": "completed",
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "updatedAt": "2026-07-12T15:55:18.052Z"
+  },
+  {
+    "_id": "fa5511e966c71786cfc6391f",
+    "createdAt": "2026-07-12T16:07:02.635Z",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "pickup": {
+      "address": "besent road,vijayawada"
+    },
+    "destination": {
+      "address": "benz circle,vijayawadaa"
+    },
+    "cabType": "sedan",
+    "distanceKm": 12.2,
+    "durationMin": 22,
+    "fare": {
+      "baseFare": 60,
+      "distanceCharge": 197.2,
+      "taxes": 12.86,
+      "platformFee": 12,
+      "discount": 0,
+      "total": 282.06
+    },
+    "status": "completed",
+    "paymentMethod": "upi",
+    "paymentStatus": "paid",
+    "updatedAt": "2026-07-12T16:07:21.698Z"
+  },
+  {
+    "_id": "9c32a9874b2502ee34c85d3f",
+    "createdAt": "2026-07-12T16:25:47.609Z",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "pickup": {
+      "address": "vijayawada"
+    },
+    "destination": {
+      "address": "guntur"
+    },
+    "cabType": "sedan",
+    "distanceKm": 13.6,
+    "durationMin": 20,
+    "fare": {
+      "baseFare": 60,
+      "distanceCharge": 214.4,
+      "taxes": 13.72,
+      "platformFee": 12,
+      "discount": 0,
+      "total": 300.12
+    },
+    "status": "completed",
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "updatedAt": "2026-07-12T16:26:11.352Z"
+  }
+]

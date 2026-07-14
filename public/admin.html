@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ucab Admin — Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- ============ ADMIN LOGIN ============ -->
+<div class="admin-login-wrap" id="adminLoginWrap">
+  <div class="glass-card admin-login-card">
+    <div class="brand" style="justify-content:center; margin-bottom:6px;"><span class="brand-mark">U</span>cab</div>
+    <p class="muted center-text" style="margin-bottom:22px;">Admin Control Center</p>
+    <form id="adminLoginForm" class="auth-form">
+      <label>Admin email<input type="email" id="adminEmail" value="admin@ucab.com" required /></label>
+      <label>Password<input type="password" id="adminPassword" value="admin123" required /></label>
+      <p class="form-error" id="adminLoginError"></p>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      <p class="hint">Demo credentials are pre-filled — just click Log in.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div class="admin-shell hidden" id="adminShell">
+  <aside class="admin-sidebar">
+    <div class="brand" style="margin-bottom:30px;"><span class="brand-mark">U</span>cab<span class="admin-tag">Admin</span></div>
+    <nav class="admin-nav">
+      <button class="admin-nav-link active" data-section="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+      <button class="admin-nav-link" data-section="users"><i class="fa-solid fa-users"></i> Users</button>
+      <button class="admin-nav-link" data-section="drivers"><i class="fa-solid fa-id-card"></i> Drivers</button>
+      <button class="admin-nav-link" data-section="bookings"><i class="fa-solid fa-car"></i> Bookings</button>
+      <button class="admin-nav-link" data-section="payments"><i class="fa-solid fa-credit-card"></i> Payments</button>
+      <button class="admin-nav-link" data-section="reports"><i class="fa-solid fa-chart-line"></i> Reports</button>
+    </nav>
+    <a href="/" class="admin-nav-link" style="margin-top:auto; text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to app</a>
+    <button class="admin-nav-link" id="btnAdminLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </aside>
+
+  <main class="admin-main">
+    <!-- Dashboard -->
+    <section class="admin-section active" id="section-dashboard">
+      <h1>Dashboard</h1>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="glass-card admin-panel">
+        <h3>Recent bookings</h3>
+        <div class="table-wrap"><table id="recentBookingsTable"><thead><tr>
+          <th>Route</th><th>Cab</th><th>Status</th><th>Fare</th><th>Date</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Users -->
+    <section class="admin-section" id="section-users">
+      <h1>Manage Users</h1>
+      <div class="glass-card admin-panel">
+        <div class="table-wrap"><table id="usersTable"><thead><tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Joined</th><th>Action</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Drivers -->
+    <section class="admin-section" id="section-drivers">
+      <h1>Manage Drivers</h1>
+      <div class="glass-card admin-panel">
+        <div class="table-wrap"><table id="driversTable"><thead><tr>
+          <th>Name</th><th>Vehicle</th><th>Plate</th><th>Rating</th><th>Available</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Bookings -->
+    <section class="admin-section" id="section-bookings">
+      <h1>Manage Bookings</h1>
+      <div class="glass-card admin-panel">
+        <div class="table-wrap"><table id="bookingsTable"><thead><tr>
+          <th>Route</th><th>Cab</th><th>Status</th><th>Fare</th><th>Payment</th><th>Date</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Payments -->
+    <section class="admin-section" id="section-payments">
+      <h1>Manage Payments</h1>
+      <div class="glass-card admin-panel">
+        <div class="table-wrap"><table id="paymentsTable"><thead><tr>
+          <th>Invoice</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Reports / Analytics -->
+    <section class="admin-section" id="section-reports">
+      <h1>Reports &amp; Analytics</h1>
+      <div class="glass-card admin-panel">
+        <h3>Bookings by cab type</h3>
+        <div id="cabTypeBars" class="bar-chart"></div>
+      </div>
+      <div class="glass-card admin-panel">
+        <h3>Ride outcomes</h3>
+        <div class="outcome-grid" id="outcomeGrid"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

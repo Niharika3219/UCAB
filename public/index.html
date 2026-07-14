@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ucab — Your Ride, Refined</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚕</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="brand" data-nav="home"><span class="brand-mark">U</span>cab</div>
+    <div class="nav-links">
+      <button class="nav-link" data-nav="home">Book a Ride</button>
+      <button class="nav-link" data-nav="history">History</button>
+      <button class="nav-link" data-nav="profile">Profile</button>
+      <a class="nav-link" href="/admin"><i class="fa-solid fa-shield-halved"></i> Admin</a>
+    </div>
+    <div class="nav-auth" id="navAuth">
+      <button class="btn btn-ghost" id="btnLogin">Log in</button>
+      <button class="btn btn-primary" id="btnSignup">Sign up</button>
+    </div>
+    <div class="nav-user hidden" id="navUser">
+      <img id="navUserPhoto" class="avatar-sm" src="" alt="" />
+      <span id="navUserName"></span>
+      <button class="btn btn-ghost btn-sm" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HOME / HERO ================= -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow"><i class="fa-solid fa-bolt"></i> Live in 40+ cities across India</p>
+      <h1 class="hero-title">Move through the city<br/><span class="gradient-text">like you own it.</span></h1>
+      <p class="hero-sub">Bikes to luxury sedans, glass-smooth booking, real-time tracking — Ucab gets you there.</p>
+    </div>
+
+    <!-- Booking Card -->
+    <div class="glass-card booking-card" id="bookingCard">
+      <div class="booking-tabs">
+        <button class="tab active" data-tab="ride"><i class="fa-solid fa-car-side"></i> Ride</button>
+        <button class="tab" data-tab="rentals"><i class="fa-solid fa-clock"></i> Rentals</button>
+      </div>
+
+      <form id="bookingForm" autocomplete="off">
+        <div class="input-group">
+          <i class="fa-solid fa-circle-dot input-icon pickup-dot"></i>
+          <input type="text" id="pickupInput" placeholder="Pickup location" required />
+          <button type="button" class="icon-btn" id="btnCurrentLocation" title="Use current location">
+            <i class="fa-solid fa-location-crosshairs"></i>
+          </button>
+        </div>
+        <div class="swap-row">
+          <div class="dashed-line"></div>
+          <button type="button" class="swap-btn" id="btnSwap" title="Swap locations">
+            <i class="fa-solid fa-arrows-up-down"></i>
+          </button>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-location-dot input-icon destination-dot"></i>
+          <input type="text" id="destinationInput" placeholder="Where to?" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-search">
+          <i class="fa-solid fa-magnifying-glass"></i> Search Ride
+        </button>
+      </form>
+
+      <div class="ai-strip" id="aiStrip"></div>
+    </div>
+  </div>
+
+  <!-- ================= CAB OPTIONS ================= -->
+  <section class="cab-options-section hidden" id="cabOptionsSection">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2>Choose your ride</h2>
+        <p id="routeSummary" class="muted"></p>
+      </div>
+      <div class="cab-grid" id="cabGrid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= LIVE RIDE TRACKING (replaces booking on same page) ================= -->
+<section class="page" id="page-tracking">
+  <div class="tracking-wrap">
+
+    <div class="map-panel glass-card">
+      <div class="map-header">
+        <span class="status-pill" id="rideStatusPill"><i class="fa-solid fa-satellite-dish"></i> Searching Driver</span>
+        <button class="btn btn-ghost btn-sm" id="btnBackHome"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      </div>
+
+      <div class="map-placeholder" id="mapCanvas">
+        <div class="map-grid"></div>
+        <svg class="route-svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+          <path id="routePath" d="M40,220 C 120,180 140,90 220,70 S 340,40 360,40" />
+        </svg>
+        <div class="map-pin pin-pickup"><i class="fa-solid fa-circle"></i></div>
+        <div class="map-pin pin-destination"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="cab-marker" id="cabMarker"><i class="fa-solid fa-taxi"></i></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-steps" id="progressSteps">
+          <div class="pstep" data-step="searching"><span class="pdot"></span><label>Searching</label></div>
+          <div class="pstep" data-step="assigned"><span class="pdot"></span><label>Assigned</label></div>
+          <div class="pstep" data-step="arriving"><span class="pdot"></span><label>Arriving</label></div>
+          <div class="pstep" data-step="started"><span class="pdot"></span><label>Started</label></div>
+          <div class="pstep" data-step="in_progress"><span class="pdot"></span><label>In Progress</label></div>
+          <div class="pstep" data-step="completed"><span class="pdot"></span><label>Completed</label></div>
+        </div>
+        <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="ride-meta-grid">
+        <div class="meta-chip"><i class="fa-solid fa-circle-dot pickup-dot"></i><div><label>Pickup</label><span id="metaPickup">—</span></div></div>
+        <div class="meta-chip"><i class="fa-solid fa-location-dot destination-dot"></i><div><label>Destination</label><span id="metaDestination">—</span></div></div>
+        <div class="meta-chip"><i class="fa-solid fa-hourglass-half"></i><div><label>ETA</label><span id="metaEta">—</span></div></div>
+        <div class="meta-chip"><i class="fa-solid fa-route"></i><div><label>Distance left</label><span id="metaDistance">—</span></div></div>
+        <div class="meta-chip"><i class="fa-solid fa-stopwatch"></i><div><label>Ride timer</label><span id="metaTimer">00:00</span></div></div>
+        <div class="meta-chip"><i class="fa-solid fa-credit-card"></i><div><label>Payment</label><span id="metaPayment">Cash</span></div></div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <!-- Driver Info -->
+      <div class="glass-card driver-card" id="driverCard">
+        <div class="driver-top">
+          <img id="driverPhoto" class="avatar-lg" src="" alt="Driver" />
+          <div>
+            <h3 id="driverName">Finding your driver…</h3>
+            <div class="driver-rating"><i class="fa-solid fa-star"></i> <span id="driverRating">—</span></div>
+          </div>
+        </div>
+        <div class="driver-info-rows">
+          <div class="info-row"><span>Vehicle</span><strong id="driverVehicleModel">—</strong></div>
+          <div class="info-row"><span>Plate No.</span><strong id="driverVehicleNumber">—</strong></div>
+          <div class="info-row"><span>Phone</span><strong id="driverPhone">—</strong></div>
+        </div>
+        <div class="driver-actions">
+          <button class="btn btn-outline btn-block"><i class="fa-solid fa-phone"></i> Call Driver</button>
+          <button class="btn btn-outline btn-block"><i class="fa-solid fa-comment-dots"></i> Message</button>
+        </div>
+      </div>
+
+      <!-- Pricing card -->
+      <div class="glass-card pricing-card">
+        <h3><i class="fa-solid fa-receipt"></i> Fare Breakdown</h3>
+        <div class="price-row"><span>Base fare</span><span id="priceBase">₹0</span></div>
+        <div class="price-row"><span>Distance & time charge</span><span id="priceDistance">₹0</span></div>
+        <div class="price-row"><span>Taxes</span><span id="priceTax">₹0</span></div>
+        <div class="price-row"><span>Platform fee</span><span id="priceFee">₹0</span></div>
+        <div class="price-row discount-row hidden" id="priceDiscountRow"><span>Discount</span><span id="priceDiscount">-₹0</span></div>
+        <div class="price-row total-row"><span>Total amount</span><span id="priceTotal">₹0</span></div>
+      </div>
+
+      <button class="btn btn-danger btn-block btn-cancel" id="btnCancelRide"><i class="fa-solid fa-ban"></i> Cancel Ride</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CANCEL SUCCESS PAGE ================= -->
+<section class="page" id="page-cancelled">
+  <div class="center-page">
+    <div class="glass-card result-card">
+      <i class="fa-solid fa-circle-check success-icon"></i>
+      <h1 class="success-text">Ride Cancelled Successfully</h1>
+      <p class="muted">Your refund will be processed shortly.</p>
+      <button class="btn btn-primary" data-nav="home">Return Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAYMENT SUCCESS PAGE ================= -->
+<section class="page" id="page-payment-success">
+  <div class="center-page">
+    <div class="glass-card result-card">
+      <i class="fa-solid fa-circle-check success-icon"></i>
+      <h1 class="success-text">Payment Successful</h1>
+      <p class="muted">Invoice <strong id="invoiceNumber">—</strong></p>
+      <div class="invoice-box" id="invoiceBox"></div>
+      <div class="result-actions">
+        <button class="btn btn-outline" id="btnDownloadInvoice"><i class="fa-solid fa-download"></i> Download Invoice</button>
+        <button class="btn btn-primary" data-nav="home">Return Home</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING HISTORY ================= -->
+<section class="page" id="page-history">
+  <div class="section-inner narrow">
+    <div class="section-head">
+      <h2>Your rides</h2>
+      <div class="input-group search-input">
+        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+        <input type="text" id="historySearch" placeholder="Search by destination…" />
+      </div>
+    </div>
+    <div id="historyList" class="history-list"></div>
+    <p class="muted center-text hidden" id="historyEmpty">No rides yet — your completed and cancelled trips will show up here.</p>
+  </div>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section class="page" id="page-profile">
+  <div class="section-inner narrow">
+    <div class="glass-card profile-card">
+      <div class="profile-head">
+        <img id="profilePhoto" class="avatar-xl" src="" alt="" />
+        <div>
+          <h2 id="profileName">—</h2>
+          <p class="muted" id="profileEmail">—</p>
+        </div>
+      </div>
+      <div class="profile-fields">
+        <label>Full name<input type="text" id="profileNameInput" /></label>
+        <label>Phone<input type="text" id="profilePhoneInput" /></label>
+      </div>
+      <button class="btn btn-primary" id="btnSaveProfile">Save changes</button>
+
+      <hr class="divider" />
+      <h3><i class="fa-solid fa-map-location-dot"></i> Saved addresses</h3>
+      <div id="savedAddressesList" class="saved-addresses"></div>
+      <div class="add-address-row">
+        <input type="text" id="newAddressLabel" placeholder="Label (e.g. Home)" />
+        <input type="text" id="newAddressInput" placeholder="Address" />
+        <button class="btn btn-outline btn-sm" id="btnAddAddress">Add</button>
+      </div>
+
+      <hr class="divider" />
+      <button class="btn btn-danger btn-block" id="btnLogoutProfile"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal-overlay" id="authModal">
+  <div class="glass-card modal-card">
+    <button class="modal-close" id="closeAuthModal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-tabs">
+      <button class="tab active" data-authtab="login">Log in</button>
+      <button class="tab" data-authtab="signup">Sign up</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Email<input type="email" id="loginEmail" required /></label>
+      <label>Password<input type="password" id="loginPassword" required /></label>
+      <p class="form-error" id="loginError"></p>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      <p class="hint">Try <strong>rider@ucab.com</strong> / <strong>password123</strong> after signing up, or create your own account.</p>
+    </form>
+
+    <form id="signupForm" class="auth-form hidden">
+      <label>Full name<input type="text" id="signupName" required /></label>
+      <label>Email<input type="email" id="signupEmail" required /></label>
+      <label>Phone<input type="tel" id="signupPhone" required /></label>
+      <label>Password<input type="password" id="signupPassword" required minlength="6" /></label>
+      <p class="form-error" id="signupError"></p>
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= CANCEL RIDE MODAL ================= -->
+<div class="modal-overlay" id="cancelModal">
+  <div class="glass-card modal-card">
+    <button class="modal-close" id="closeCancelModal"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Why are you cancelling?</h3>
+    <div class="cancel-options" id="cancelOptions">
+      <label class="radio-row"><input type="radio" name="cancelReason" value="Driver is late" /> Driver is late</label>
+      <label class="radio-row"><input type="radio" name="cancelReason" value="Booked by mistake" /> Booked by mistake</label>
+      <label class="radio-row"><input type="radio" name="cancelReason" value="Found another ride" /> Found another ride</label>
+      <label class="radio-row"><input type="radio" name="cancelReason" value="Fare is high" /> Fare is high</label>
+      <label class="radio-row"><input type="radio" name="cancelReason" value="Other" /> Other</label>
+    </div>
+    <textarea id="cancelOtherNote" class="hidden" placeholder="Tell us more…"></textarea>
+    <button class="btn btn-danger btn-block" id="btnConfirmCancel">Submit</button>
+  </div>
+</div>
+
+<!-- ================= PAYMENT MODAL ================= -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="glass-card modal-card">
+    <button class="modal-close" id="closePaymentModal"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Choose payment method</h3>
+    <div class="payment-methods" id="paymentMethods">
+      <label class="pay-option"><input type="radio" name="payMethod" value="upi" checked /><i class="fa-solid fa-mobile-screen"></i> UPI</label>
+      <label class="pay-option"><input type="radio" name="payMethod" value="debit_card" /><i class="fa-solid fa-credit-card"></i> Debit Card</label>
+      <label class="pay-option"><input type="radio" name="payMethod" value="credit_card" /><i class="fa-regular fa-credit-card"></i> Credit Card</label>
+      <label class="pay-option"><input type="radio" name="payMethod" value="cash" /><i class="fa-solid fa-money-bill-wave"></i> Cash</label>
+    </div>
+    <div class="pay-total-row"><span>Amount to pay</span><strong id="payModalAmount">₹0</strong></div>
+    <button class="btn btn-primary btn-block" id="btnConfirmPayment">Pay now</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

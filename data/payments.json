@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "c9831082e26709237c46cfaa",
+    "createdAt": "2026-07-12T15:52:56.283Z",
+    "booking": "ded58b1b46571fd456510995",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "amount": 154.9,
+    "method": "cash",
+    "status": "success",
+    "invoiceNumber": "UCAB-MRHZ2TI3-414"
+  },
+  {
+    "_id": "27c5acd278a4210f7c3aa306",
+    "createdAt": "2026-07-12T15:55:18.048Z",
+    "booking": "49ef2acfbce7a59f97b40956",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "amount": 231.24,
+    "method": "cash",
+    "status": "success",
+    "invoiceNumber": "UCAB-MRHZ5UVX-411"
+  },
+  {
+    "_id": "094c540a69198562aaa59906",
+    "createdAt": "2026-07-12T16:07:21.693Z",
+    "booking": "fa5511e966c71786cfc6391f",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "amount": 282.06,
+    "method": "upi",
+    "status": "success",
+    "invoiceNumber": "UCAB-MRHZLD98-611"
+  },
+  {
+    "_id": "274295533afa9b14120f2658",
+    "createdAt": "2026-07-12T16:26:11.348Z",
+    "booking": "9c32a9874b2502ee34c85d3f",
+    "rider": "e49d7f400c310ce3dfe5fac8",
+    "amount": 300.12,
+    "method": "cash",
+    "status": "success",
+    "invoiceNumber": "UCAB-MRI09KWF-796"
+  }
+]
